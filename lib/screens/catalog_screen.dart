@@ -33,7 +33,7 @@ class CatalogScreen extends StatelessWidget {
       color: 'Gray',
       rating: 4.5,
       reviews: 132,
-      imagePath: 'assets/images/polar.png',
+      imagePath: 'assets/images/smartwatch.png',
     ),
     Product(
       id: '4',
@@ -42,7 +42,7 @@ class CatalogScreen extends StatelessWidget {
       color: 'Black',
       rating: 4.5,
       reviews: 132,
-      imagePath: 'assets/images/head_phone.png',
+      imagePath: 'assets/images/sound.png',
     ),
     Product(
       id: '5',
@@ -51,7 +51,7 @@ class CatalogScreen extends StatelessWidget {
       color: 'Pink',
       rating: 4.4,
       reviews: 98,
-      imagePath: 'assets/images/smartphone.png',
+      imagePath: 'assets/images/honor.png',
     ),
     Product(
       id: '6',
@@ -69,7 +69,7 @@ class CatalogScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[50],
 
-      // ================= APP BAR =================
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
