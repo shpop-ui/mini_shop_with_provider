@@ -2,13 +2,11 @@ import 'package:flutter/foundation.dart';
 import '../models/product.dart';
 
 class CartProvider with ChangeNotifier {
-  // Map to store cart items (productId -> quantity)
   final Map<String, int> _items = {};
 
-  // List to store full product details
   final Map<String, Product> _products = {};
 
-  // Getters
+
   Map<String, int> get items => {..._items};
 
   int get itemCount => _items.length;
@@ -31,7 +29,6 @@ class CartProvider with ChangeNotifier {
     return total;
   }
 
-  // Add item to cart
   void addItem(Product product) {
     if (_items.containsKey(product.id)) {
       _items[product.id] = _items[product.id]! + 1;
@@ -42,14 +39,12 @@ class CartProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // Remove item from cart
   void removeItem(String productId) {
     _items.remove(productId);
     _products.remove(productId);
     notifyListeners();
   }
 
-  // Increment quantity
   void incrementQuantity(String productId) {
     if (_items.containsKey(productId)) {
       _items[productId] = _items[productId]! + 1;
@@ -57,7 +52,7 @@ class CartProvider with ChangeNotifier {
     }
   }
 
-  // Decrement quantity
+
   void decrementQuantity(String productId) {
     if (_items.containsKey(productId) && _items[productId]! > 1) {
       _items[productId] = _items[productId]! - 1;
@@ -65,22 +60,21 @@ class CartProvider with ChangeNotifier {
     }
   }
 
-  // Get quantity for a product
   int getQuantity(String productId) {
     return _items[productId] ?? 0;
   }
 
-  // Check if product is in cart
+
   bool isInCart(String productId) {
     return _items.containsKey(productId);
   }
 
-  // Get product by id
+
   Product? getProduct(String productId) {
     return _products[productId];
   }
 
-  // Get all products in cart
+
   List<Product> get cartProducts {
     return _items.keys
         .map((productId) => _products[productId])
@@ -89,7 +83,7 @@ class CartProvider with ChangeNotifier {
         .toList();
   }
 
-  // Clear cart
+
   void clear() {
     _items.clear();
     _products.clear();

@@ -121,7 +121,6 @@ class CatalogScreen extends StatelessWidget {
         ],
       ),
 
-      // ================= BODY =================
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -171,7 +170,7 @@ class CatalogScreen extends StatelessWidget {
                           color: Colors.grey[100],
                           padding: const EdgeInsets.all(12),
                           child: AspectRatio(
-                            aspectRatio: 1.1, // مربع ثابت
+                            aspectRatio: 1.1,
                             child: Image.asset(
                               product.imagePath,
                               fit: BoxFit.contain,
@@ -269,7 +268,6 @@ class CatalogScreen extends StatelessWidget {
         ],
       ),
 
-      // ================= BOTTOM BAR =================
       bottomNavigationBar: Consumer<CartProvider>(
         builder: (context, cart, child) {
           if (cart.itemCount == 0) return const SizedBox.shrink();
@@ -321,7 +319,6 @@ class CatalogScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
 
-                  // ===== BUTTONS (MATCH IMAGE) =====
                   Column(
                     children: [
                       SizedBox(
